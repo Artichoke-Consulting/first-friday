@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "title": "<Project> Requirements v1",
+  "roles": [
+   "<Role 1>",
+   "<Role 2>"
+  ],
+  "banned_terms": [
+   "<out-of-scope system name>"
+  ],
+  "labels": [
+   "audit-trail",
+   "vendor-dependent",
+   "exec-decision",
+   "proposed-process",
+   "prototype-validate",
+   "compliance",
+   "pain-point",
+   "wish-list"
+  ],
+  "source_prefixes": [
+   "CLIENT:",
+   "VENDOR:"
+  ],
+  "conflict_rule": "Written client documents win over call notes; later calls win over earlier ones.",
+  "readme": [
+   [
+    "Deliverable",
+    "<what this feeds>"
+   ],
+   [
+    "Status",
+    "DRAFT for internal review."
+   ],
+   [
+    "Sources",
+    "<summary>"
+   ]
+  ]
+ },
+ "epics": [
+  {
+   "key": "E-ONE",
+   "prefix": "ONE",
+   "summary": "Epic-<Area>",
+   "desc": ""
+  }
+ ],
+ "features": [
+  {
+   "key": "F-ONE",
+   "epic": "E-ONE",
+   "summary": "Feature-<Name>",
+   "desc": "",
+   "system": [],
+   "flag": ""
+  }
+ ],
+ "stories": [
+  {
+   "key": "S-ONE",
+   "feature": "F-ONE",
+   "summary": "",
+   "story": "As a <Role 1>, I want <one outcome>, so that <value>.",
+   "ac": [],
+   "ac_src": [],
+   "ao": [],
+   "src": [],
+   "system": [],
+   "labels": [],
+   "freq": "",
+   "blocked_by": [],
+   "flag": ""
+  }
+ ],
+ "open_questions": [],
+ "conflicts": [],
+ "coverage": [],
+ "sources": [],
+ "changes": [],
+ "_restricted_tab_example (rename to restricted_tab to use)": {
+  "title": "INTERNAL - Gap Check",
+  "banner": "INTERNAL – RESTRICTED USE. Remove this tab before sharing.",
+  "columns": [
+   "Area",
+   "Item (paraphrased)",
+   "Coverage ({S-KEY} becomes the Req ID)",
+   "Gap / action"
+  ],
+  "widths": [
+   10,
+   60,
+   34,
+   70
+  ],
+  "rows": [
+   [
+    "A1",
+    "<item>",
+    "{S-ONE}",
+    "Covered"
+   ]
+  ]
+ }
+}

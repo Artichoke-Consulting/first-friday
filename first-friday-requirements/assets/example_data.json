@@ -1,0 +1,280 @@
+{
+ "meta": {
+  "title": "Maple Hollow Library Room Booking v1 (fictional example)",
+  "roles": [
+   "Patron",
+   "Library Staff Member",
+   "Branch Manager"
+  ],
+  "banned_terms": [
+   "catalog system"
+  ],
+  "readme": [
+   [
+    "Deliverable",
+    "Requirements for a meeting room booking prototype"
+   ],
+   [
+    "Status",
+    "DRAFT. Fictional example data."
+   ],
+   [
+    "Sources",
+    "Two discovery calls and one policy document (see Sources tab)."
+   ]
+  ]
+ },
+ "epics": [
+  {
+   "key": "E-BOOK",
+   "prefix": "BOOK",
+   "summary": "Epic-Room Booking",
+   "desc": "How patrons find, request and receive a meeting room."
+  },
+  {
+   "key": "E-OPS",
+   "prefix": "OPS",
+   "summary": "Epic-Staff Operations",
+   "desc": "Booking work moving from a volunteer coordinator to library staff."
+  }
+ ],
+ "features": [
+  {
+   "key": "F-REQ",
+   "epic": "E-BOOK",
+   "summary": "Feature-Booking Request",
+   "desc": "Patrons see availability and ask for a room.",
+   "system": [
+    "Public website",
+    "Staff system"
+   ]
+  },
+  {
+   "key": "F-APP",
+   "epic": "E-OPS",
+   "summary": "Feature-Request Approval",
+   "desc": "Staff review and answer requests.",
+   "system": [
+    "Staff system"
+   ]
+  },
+  {
+   "key": "F-RPT",
+   "epic": "E-OPS",
+   "summary": "Feature-Usage Reporting",
+   "desc": "Reporting on room use.",
+   "system": [
+    "Staff system"
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "key": "S-AVAIL",
+   "feature": "F-REQ",
+   "summary": "See room availability",
+   "story": "As a Patron, I want to see which rooms are free on a date, so that I can request one that is actually open.",
+   "ac": [
+    "Availability shows by room and time slot.",
+    "Booked slots do not show who booked them.",
+    "Each room shows its capacity."
+   ],
+   "ao": [],
+   "src": [
+    "1.2",
+    "2.4"
+   ],
+   "system": [
+    "Public website",
+    "Staff system"
+   ],
+   "labels": [
+    "pain-point"
+   ],
+   "freq": "",
+   "blocked_by": [],
+   "flag": ""
+  },
+  {
+   "key": "S-REQ",
+   "feature": "F-REQ",
+   "summary": "Submit a booking request",
+   "story": "As a Patron, I want to request a room online, so that I don't have to call during open hours.",
+   "ac": [
+    "A request captures date, time, room, group size and purpose.",
+    "A group larger than room capacity cannot be submitted.",
+    "The patron receives confirmation that the request was received."
+   ],
+   "ao": [
+    "Conflict: notice period differs between sources. See Conflicts tab."
+   ],
+   "src": [
+    "1.3",
+    "CLIENT:Room Use Policy"
+   ],
+   "system": [
+    "Public website",
+    "Staff system"
+   ],
+   "labels": [
+    "pain-point"
+   ],
+   "freq": "",
+   "blocked_by": [
+    "S-AVAIL"
+   ],
+   "flag": ""
+  },
+  {
+   "key": "S-APPR",
+   "feature": "F-APP",
+   "summary": "Approve or decline requests",
+   "story": "As a Library Staff Member, I want to approve or decline each request, so that rooms are used within library policy.",
+   "ac": [
+    "New requests appear in one queue.",
+    "A decline requires a reason.",
+    "The patron is told the outcome."
+   ],
+   "ao": [
+    "Open: who covers the queue when the assigned person is away?"
+   ],
+   "src": [
+    "1.5",
+    "2.1"
+   ],
+   "system": [
+    "Staff system"
+   ],
+   "labels": [
+    "proposed-process"
+   ],
+   "freq": "Daily",
+   "blocked_by": [
+    "S-REQ"
+   ],
+   "flag": "Branch Manager to name who owns the approval queue."
+  },
+  {
+   "key": "S-USAGE",
+   "feature": "F-RPT",
+   "summary": "Produce the quarterly room use report",
+   "story": "As a Branch Manager, I want to reproduce the quarterly room use report, so that I can keep reporting to the library board.",
+   "ac": [
+    "The report shows bookings and attendance by room for a quarter.",
+    "It can be exported to a spreadsheet."
+   ],
+   "ao": [
+    "Assumption: the current spreadsheet layout is still wanted."
+   ],
+   "src": [
+    "2.6"
+   ],
+   "system": [
+    "Staff system"
+   ],
+   "labels": [
+    "compliance"
+   ],
+   "freq": "Quarterly",
+   "blocked_by": [
+    "S-APPR"
+   ],
+   "flag": ""
+  }
+ ],
+ "open_questions": [
+  {
+   "topic": "Fees",
+   "question": "Are any groups charged for room use?",
+   "affects": [
+    "S-REQ"
+   ],
+   "source": "2.7"
+  }
+ ],
+ "conflicts": [
+  {
+   "topic": "Notice period",
+   "source_a": "CLIENT:Room Use Policy",
+   "says_a": "7 days' notice",
+   "source_b": "1.3",
+   "says_b": "About 3 days is accepted today",
+   "handling": "Policy used until the Branch Manager confirms.",
+   "affects": [
+    "S-REQ"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "source": "Call 1 – Booking",
+   "items": [
+    {
+     "item": "1.1",
+     "topic": "Introductions",
+     "note": "Context only."
+    },
+    {
+     "item": "1.2",
+     "topic": "Patrons can't see availability"
+    },
+    {
+     "item": "1.3",
+     "topic": "Requests come by phone"
+    },
+    {
+     "item": "1.5",
+     "topic": "Volunteer coordinator approves requests"
+    }
+   ]
+  },
+  {
+   "source": "Call 2 – Operations",
+   "items": [
+    {
+     "item": "2.1",
+     "topic": "Coordinator role is ending"
+    },
+    {
+     "item": "2.4",
+     "topic": "Room capacity"
+    },
+    {
+     "item": "2.6",
+     "topic": "Board report"
+    },
+    {
+     "item": "2.7",
+     "topic": "Fees",
+     "note": "Open question."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Call 1 – Booking",
+   "type": "Discovery call",
+   "cite": "1.N",
+   "use": "Full source"
+  },
+  {
+   "name": "Call 2 – Operations",
+   "type": "Discovery call",
+   "cite": "2.N",
+   "use": "Full source"
+  },
+  {
+   "name": "Room Use Policy",
+   "type": "Client document",
+   "cite": "CLIENT:Room Use Policy",
+   "use": "Full source"
+  }
+ ],
+ "changes": [
+  {
+   "area": "v1",
+   "change": "First draft from Calls 1 and 2 and the Room Use Policy."
+  }
+ ]
+}
